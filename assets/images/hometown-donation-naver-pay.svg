@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="고향사랑기부제 10만 원 기부하면 최대 15만 원 혜택">
-  <rect width="1200" height="675" fill="#0f3d1e"/>
-  <text x="80" y="90" font-family="sans-serif" font-size="34" font-weight="700" fill="#a5d6a7" letter-spacing="4">고향사랑기부제 · 연말정산</text>
-  <text x="80" y="210" font-family="sans-serif" font-size="88" font-weight="700" fill="#ffffff">10만 원 기부하면</text>
-  <text x="80" y="320" font-family="sans-serif" font-size="88" font-weight="700" fill="#ffffff">최대 <tspan fill="#ffd54a">15만 원</tspan> 혜택</text>
-  <g font-family="sans-serif">
-    <rect x="80" y="380" width="330" height="110" rx="55" fill="#ffffff"/>
-    <text x="245" y="448" font-size="36" font-weight="700" fill="#0f3d1e" text-anchor="middle">세액공제 10만 원</text>
-    <rect x="435" y="380" width="330" height="110" rx="55" fill="#ffffff"/>
-    <text x="600" y="448" font-size="36" font-weight="700" fill="#0f3d1e" text-anchor="middle">답례품 3만 원</text>
-    <rect x="790" y="380" width="330" height="110" rx="55" fill="#ffd54a"/>
-    <text x="955" y="448" font-size="36" font-weight="700" fill="#0f3d1e" text-anchor="middle">네이버페이 2만 원</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="고향사랑기부 10만 원, 최대 15만 원 상당 혜택">
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <!-- 선물 아이콘 하나 -->
+  <g fill="none" stroke="#2563eb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="520" y="170" width="160" height="140" rx="8"/>
+    <line x1="490" y1="215" x2="710" y2="215"/>
+    <line x1="600" y1="170" x2="600" y2="310"/>
+    <path d="M600 170 C 560 130, 510 140, 520 175 C 528 200, 570 195, 600 170 Z"/>
+    <path d="M600 170 C 640 130, 690 140, 680 175 C 672 200, 630 195, 600 170 Z"/>
   </g>
-  <text x="80" y="590" font-family="sans-serif" font-size="36" font-weight="700" fill="#ffffff">12월 31일 마감 · 지자체 이벤트 조건은 꼭 확인하세요</text>
+  <!-- 큰 제목 한 줄 -->
+  <text x="600" y="440" text-anchor="middle" font-family="'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="40" font-weight="800" fill="#1e293b">고향사랑기부 10만 원, 최대 15만 원 상당 혜택</text>
+  <rect x="540" y="480" width="120" height="8" rx="4" fill="#2563eb"/>
 </svg>
