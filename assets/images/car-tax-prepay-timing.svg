@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="시기별 자동차세 연납 할인율">
+  <rect width="1200" height="675" fill="#f4f7f5"/>
+  <text x="80" y="110" font-family="sans-serif" font-size="52" font-weight="800" fill="#0f2a43">늦을수록 할인이 줄어듭니다</text>
+  <text x="80" y="160" font-family="sans-serif" font-size="28" fill="#5a6b7c">연세액 대비 공제율 · 2027년 기준</text>
+  <g font-family="sans-serif">
+    <rect x="80" y="200" width="1040" height="96" rx="16" fill="#0f2a43"/>
+    <text x="120" y="262" font-size="36" font-weight="800" fill="#ffffff">1월</text>
+    <text x="980" y="262" font-size="30" fill="#ffffff" text-anchor="end">약 4.58%</text>
+    <text x="330" y="262" font-size="28" fill="#cfe3f5">1월 16일 ~ 2월 1일 · 334일</text>
+    <rect x="80" y="312" width="1040" height="96" rx="16" fill="#ffffff" stroke="#d5dee6" stroke-width="2"/>
+    <text x="120" y="374" font-size="36" font-weight="800" fill="#0f2a43">3월</text>
+    <text x="980" y="374" font-size="30" font-weight="700" fill="#0f2a43" text-anchor="end">약 3.77%</text>
+    <text x="330" y="374" font-size="28" fill="#5a6b7c">3월 16일 ~ 31일 · 275일</text>
+    <rect x="80" y="424" width="1040" height="96" rx="16" fill="#ffffff" stroke="#d5dee6" stroke-width="2"/>
+    <text x="120" y="486" font-size="36" font-weight="800" fill="#0f2a43">6월</text>
+    <text x="980" y="486" font-size="30" font-weight="700" fill="#0f2a43" text-anchor="end">약 2.52%</text>
+    <text x="330" y="486" font-size="28" fill="#5a6b7c">6월 16일 ~ 30일 · 184일</text>
+    <rect x="80" y="536" width="1040" height="96" rx="16" fill="#ffffff" stroke="#d5dee6" stroke-width="2"/>
+    <text x="120" y="598" font-size="36" font-weight="800" fill="#0f2a43">9월</text>
+    <text x="980" y="598" font-size="30" font-weight="700" fill="#0f2a43" text-anchor="end">약 1.26%</text>
+    <text x="330" y="598" font-size="28" fill="#5a6b7c">9월 16일 ~ 30일 · 92일</text>
+  </g>
+</svg>

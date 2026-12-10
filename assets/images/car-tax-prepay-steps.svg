@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="자동차세 연납 신청 3단계">
+  <rect width="1200" height="675" fill="#0f2a43"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#ffd84d"/>
+  <text x="80" y="120" font-family="sans-serif" font-size="52" font-weight="800" fill="#ffffff">신청은 3단계, 납부까지 한 번에</text>
+  <text x="80" y="170" font-family="sans-serif" font-size="28" fill="#9fb8cc">신청만 하고 납부를 안 하면 공제가 적용되지 않습니다</text>
+  <g font-family="sans-serif" text-anchor="middle">
+    <circle cx="230" cy="300" r="78" fill="#2e9e6b"/>
+    <text x="230" y="322" font-size="64" font-weight="800" fill="#ffffff">1</text>
+    <text x="230" y="450" font-size="34" font-weight="800" fill="#ffffff">위택스 접속</text>
+    <text x="230" y="495" font-size="26" fill="#9fb8cc">서울은 이택스·STAX</text>
+    <circle cx="600" cy="300" r="78" fill="#2e9e6b"/>
+    <text x="600" y="322" font-size="64" font-weight="800" fill="#ffffff">2</text>
+    <text x="600" y="450" font-size="34" font-weight="800" fill="#ffffff">연납 신청</text>
+    <text x="600" y="495" font-size="26" fill="#9fb8cc">신청 → 연세액납부</text>
+    <circle cx="970" cy="300" r="78" fill="#ffd84d"/>
+    <text x="970" y="322" font-size="64" font-weight="800" fill="#0f2a43">3</text>
+    <text x="970" y="450" font-size="34" font-weight="800" fill="#ffffff">바로 납부</text>
+    <text x="970" y="495" font-size="26" fill="#9fb8cc">신고 후 바로 결제</text>
+  </g>
+  <rect x="80" y="560" width="1040" height="64" rx="32" fill="#ffffff"/>
+  <text x="600" y="603" font-family="sans-serif" font-size="30" font-weight="700" fill="#0f2a43" text-anchor="middle">1월 16일(토) ~ 2월 1일(월) · 전화 신청은 1월 18일(월)부터</text>
+</svg>
