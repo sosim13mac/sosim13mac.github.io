@@ -1,0 +1,251 @@
+---
+---
+
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import "minima";
+
+// 디자인 규칙: Pretendard 1종, 본문 17px/1.75, 제목 28/22/18px,
+// 포인트 색 #2563EB 하나, 글자 #1E293B, 회색 #F1F5F9/#E2E8F0/#64748B, 본문 폭 720px
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 17px;
+  line-height: 1.75;
+  color: #1e293b;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.wrapper {
+  max-width: 720px;
+}
+
+.post-title {
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.post-content {
+  h2 {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-top: 48px;
+  }
+
+  h3 {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-top: 32px;
+  }
+
+  a {
+    color: #2563eb;
+  }
+
+  table {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  th {
+    background: #f1f5f9;
+  }
+
+  th,
+  td {
+    word-break: keep-all;
+  }
+
+  img {
+    border-radius: 12px;
+  }
+}
+
+// 헤더: 블로그 이름 + 한 줄 소개 + 카테고리 메뉴
+.site-brand {
+  float: left;
+}
+
+.site-tagline {
+  margin: 2px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+.site-header .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+  .site-tagline {
+    display: none;
+  }
+}
+
+// 푸터: 블로그 이름은 한 번만
+.footer-heading {
+  font-size: 18px;
+}
+
+// 콜아웃 박스 (3줄 요약)
+.callout {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid #2563eb;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 24px 0;
+
+  p:first-child {
+    margin-bottom: 8px;
+  }
+
+  ul {
+    margin-bottom: 0;
+  }
+}
+
+// 지자체 이벤트 카드 + 배지
+.event-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 0;
+
+  h3 {
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  p,
+  ul {
+    margin-bottom: 8px;
+  }
+
+  p:last-child,
+  ul:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-all {
+  background: #2563eb;
+  color: #fff;
+}
+
+.badge-first {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-lottery {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.badge-ended {
+  background: #e2e8f0;
+  color: #64748b;
+}
+
+.badge-platform {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+// 금액별 카드
+.amount-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.amount-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+
+  .amount {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .amount-total {
+    font-weight: 700;
+    color: #2563eb;
+  }
+}
+
+@media (max-width: 600px) {
+  .amount-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+// 기부 순서 단계 카드
+.step-list {
+  counter-reset: step;
+  list-style: none;
+  margin-left: 0;
+}
+
+.step-list li {
+  counter-increment: step;
+  position: relative;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px 16px 56px;
+  margin-bottom: 12px;
+}
+
+.step-list li::before {
+  content: counter(step);
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 28px;
+  text-align: center;
+}
+
+// 마감 체크리스트 박스
+.checklist {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 24px 0;
+
+  ul {
+    margin-bottom: 0;
+  }
+}
