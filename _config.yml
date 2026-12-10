@@ -10,3 +10,5 @@ markdown: kramdown
 highlighter: rouge
 lang: ko
 timezone: Asia/Seoul
+minima:
+  date_format: "%Y년 %-m월 %-d일"
