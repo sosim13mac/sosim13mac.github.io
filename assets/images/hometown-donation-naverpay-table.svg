@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-label="10만 원 기부 혜택 계산표">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <rect x="0" y="0" width="900" height="96" fill="#0a8a3d"/>
+  <text x="450" y="62" font-family="sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">10만 원 기부, 이렇게 돌아와요</text>
+  <g font-family="sans-serif" font-size="36">
+    <rect x="40" y="130" width="820" height="76" rx="12" fill="#f4f9f5"/>
+    <text x="70" y="179" font-weight="bold" fill="#222222">세액공제</text>
+    <text x="830" y="179" font-weight="bold" fill="#e8590c" text-anchor="end">10만 원</text>
+    <rect x="40" y="222" width="820" height="76" rx="12" fill="#f4f9f5"/>
+    <text x="70" y="271" font-weight="bold" fill="#222222">답례품 (기부액의 30%)</text>
+    <text x="830" y="271" font-weight="bold" fill="#0a8a3d" text-anchor="end">3만 원</text>
+    <rect x="40" y="314" width="820" height="76" rx="12" fill="#f4f9f5"/>
+    <text x="70" y="363" font-weight="bold" fill="#222222">네이버페이 (지역 이벤트)</text>
+    <text x="830" y="363" font-weight="bold" fill="#e8590c" text-anchor="end">2만 원</text>
+    <rect x="40" y="410" width="820" height="96" rx="12" fill="#e6f6ea"/>
+    <text x="70" y="471" font-weight="bold" fill="#123524">합계 혜택</text>
+    <text x="830" y="471" font-weight="bold" fill="#0a8a3d" text-anchor="end">15만 원</text>
+  </g>
+  <text x="450" y="545" font-family="sans-serif" font-size="26" fill="#666666" text-anchor="middle">※ 세액공제는 결정세액 안에서만 적용돼요 · 네이버페이는 지역별 선착순·추첨 조건이 달라요</text>
+</svg>
