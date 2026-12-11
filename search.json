@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+---
+[
+{%- for post in site.posts -%}
+{%- unless post.categories contains "소개" -%}
+{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"category":{{ post.categories | join: " " | jsonify }},"content":{{ post.content | strip_html | strip_newlines | truncate: 3000 | jsonify }}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endunless -%}
+{%- endfor -%}
+]

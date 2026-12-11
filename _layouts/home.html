@@ -12,12 +12,18 @@ layout: default
   </div>
 </section>
 
+{%- include insta-banner.html -%}
+
 <section class="home-posts">
   <h2 class="section-title">최신 글</h2>
   <ul class="card-list">
+  {%- assign n = 0 -%}
   {%- for post in site.posts -%}
     {%- unless post.categories contains "소개" -%}
     {%- include post-card.html post=post -%}
+    {%- assign n = n | plus: 1 -%}
+    {%- assign m = n | modulo: 4 -%}
+    {%- if m == 0 and forloop.last == false -%}<li class="ad-li">{%- include ad-slot.html type="wide" -%}</li>{%- endif -%}
     {%- endunless -%}
   {%- endfor -%}
   </ul>

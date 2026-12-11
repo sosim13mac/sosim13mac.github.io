@@ -444,3 +444,77 @@ body {
     margin-bottom: 0;
   }
 }
+
+// ===== 헤더 오른쪽(검색 + 메뉴) =====
+.header-right { display: flex; align-items: center; gap: 8px; }
+.search-btn {
+  border: 0; background: transparent; cursor: pointer; padding: 8px; border-radius: 8px; line-height: 0;
+  &:hover { background: #f1f5f9; }
+}
+.logo-img { background: #fff; }
+
+// ===== 검색 창 =====
+.search-overlay {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(15,23,42,.45);
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 12vh 16px 0;
+  &[hidden] { display: none; }
+}
+.search-box {
+  width: 100%; max-width: 560px; background: #fff; border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(15,23,42,.25); overflow: hidden;
+  input {
+    width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid #e2e8f0;
+    padding: 18px 20px; font: inherit; font-size: 17px; outline: none;
+  }
+}
+.search-results {
+  list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow: auto;
+  a { display: block; padding: 10px 14px; border-radius: 10px; color: #0f172a; &:hover { background: #eff6ff; text-decoration: none; } }
+  strong { display: block; font-size: 15px; font-weight: 600; }
+  .sr-cat { font-size: 12px; color: #2563eb; font-weight: 700; }
+  .sr-empty { padding: 14px; color: #64748b; font-size: 15px; }
+}
+
+// ===== 인스타그램 배너 =====
+.insta-banner {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 32px; padding: 14px 18px;
+  border: 1px solid #fecdd3; border-radius: 14px;
+  background: linear-gradient(90deg, #fff1f2, #fff);
+  color: #0f172a !important;
+  img { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+  .ib-text { flex: 1; display: flex; flex-direction: column; line-height: 1.4;
+    strong { font-size: 16px; }
+    span { font-size: 13px; color: #64748b; } }
+  .ib-go { font-size: 14px; font-weight: 700; color: #d7262b; white-space: nowrap; }
+  &:hover { text-decoration: none; border-color: #fda4af; }
+}
+.post .insta-banner { margin-top: 16px; }
+
+// ===== 광고 자리 (샘플): 높이 고정으로 화면 밀림 방지 =====
+.ad-slot {
+  display: flex; align-items: center; justify-content: center;
+  border: 1px dashed #cbd5e1; border-radius: 12px; background: #f8fafc;
+  color: #94a3b8; font-size: 13px; letter-spacing: .02em;
+}
+.ad-wide { min-height: 120px; margin: 32px 0 16px; }
+.ad-li { list-style: none; margin-bottom: 16px; .ad-slot { margin: 0; } }
+.side-rail { display: none; }
+@media (min-width: 1280px) {
+  .side-rail {
+    display: block; position: fixed; top: 104px;
+    left: calc(50% + 390px); width: 160px;
+  }
+  .ad-side { width: 160px; height: 600px; }
+}
+
+// ===== 글 상단 카테고리 =====
+.post-meta .cat {
+  display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 6px;
+  background: #eff6ff; color: #1d4ed8; font-size: 13px; font-weight: 700;
+  &:hover { text-decoration: none; }
+}
+
+.footer-count { font-size: 13px; color: #94a3b8; }

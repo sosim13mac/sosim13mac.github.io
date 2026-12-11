@@ -1,0 +1,23 @@
+---
+layout: default
+---
+<article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      {%- for c in page.categories -%}<a class="cat" href="{{ "/categories/" | append: c | append: "/" | relative_url }}">{{ c }}</a>{%- endfor -%}
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: site.minima.date_format }}</time>
+    </p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+
+  {%- include ad-slot.html type="wide" -%}
+  {%- include insta-banner.html -%}
+
+  <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+</article>
+
+<aside class="side-rail">{%- include ad-slot.html type="side" -%}</aside>

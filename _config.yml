@@ -4,6 +4,7 @@ url: "https://blog.bnbd.co.kr"
 baseurl: ""
 theme: minima
 plugins:
+  - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
 markdown: kramdown
@@ -13,5 +14,10 @@ timezone: Asia/Seoul
 minima:
   date_format: "%Y년 %-m월 %-d일"
 
-# 인스타 프로필 사진을 assets/images/logo.png 로 넣고 아래 주석을 풀면 헤더 로고·공유 이미지에 쓰입니다
-# logo: /assets/images/logo.png
+logo: /assets/images/logo.png
+ga4_id: G-5LWHDMCKFK
+counter_url: https://blog-counter.settalk.workers.dev/hit
+instagram: cranberrystory
+# 검색 등록 소유 확인 값 (피클이 받아 오면 채움)
+google_site_verification: ""
+naver_site_verification: ""

@@ -1,0 +1,23 @@
+<div class="search-overlay" id="search-overlay" hidden onclick="if(event.target===this)closeSearch()">
+  <div class="search-box">
+    <input id="search-input" type="search" placeholder="궁금한 내용을 검색하세요 (예: 자동차세)" autocomplete="off">
+    <ul id="search-results" class="search-results"></ul>
+  </div>
+</div>
+<script>
+(function(){
+  var data=null, ov=document.getElementById('search-overlay'), inp=document.getElementById('search-input'), out=document.getElementById('search-results');
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function load(){ if(data) return Promise.resolve(data); return fetch('{{ "/search.json" | relative_url }}').then(function(r){return r.json()}).then(function(d){data=d;return d}); }
+  function render(q){
+    q=q.trim().toLowerCase(); if(!q){out.innerHTML='';return}
+    var words=q.split(/\s+/);
+    var hits=data.filter(function(p){var t=(p.title+' '+p.category+' '+p.content).toLowerCase();return words.every(function(w){return t.indexOf(w)>-1})}).slice(0,8);
+    out.innerHTML=hits.length?hits.map(function(p){return '<li><a href="'+p.url+'"><span class="sr-cat">'+esc(p.category)+'</span><strong>'+esc(p.title)+'</strong></a></li>'}).join(''):'<li class="sr-empty">검색 결과가 없습니다.</li>';
+  }
+  window.openSearch=function(){ov.hidden=false;inp.focus();load().then(function(){render(inp.value)})};
+  window.closeSearch=function(){ov.hidden=true};
+  inp.addEventListener('input',function(){load().then(function(){render(inp.value)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch(); if(e.key==='/'&&ov.hidden&&document.activeElement.tagName!=='INPUT'){e.preventDefault();openSearch()}});
+})();
+</script>
