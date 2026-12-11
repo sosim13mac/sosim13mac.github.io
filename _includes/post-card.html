@@ -1,0 +1,18 @@
+{%- assign p = include.post -%}
+<li class="post-card">
+  <a class="post-card-link" href="{{ p.url | relative_url }}">
+    {%- if p.image -%}
+    <div class="post-card-thumb"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"></div>
+    {%- else -%}
+    <div class="post-card-thumb post-card-thumb-empty"><span>{{ p.categories | first }}</span></div>
+    {%- endif -%}
+    <div class="post-card-body">
+      <div class="post-card-meta">
+        {%- for c in p.categories -%}<span class="cat">{{ c }}</span>{%- endfor -%}
+        <span class="date">{{ p.date | date: "%Y.%m.%d" }}</span>
+      </div>
+      <h3 class="post-card-title">{{ p.title | escape }}</h3>
+      <p class="post-card-excerpt">{{ p.excerpt | strip_html | strip_newlines | truncate: 90 }}</p>
+    </div>
+  </a>
+</li>
