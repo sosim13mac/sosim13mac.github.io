@@ -19,7 +19,15 @@ image: /assets/images/cron-monitor-hero.svg
 </ul>
 </div>
 
-이 글은 2026년 12월 11일 기준, Cloudflare 공식 문서(Workers 제한 사항·Cron Triggers)를 기준으로 정리했습니다. 무료 한도는 바뀔 수 있으니 배포 전에 Cloudflare 대시보드의 요금제 화면을 한 번 확인하세요.
+이 글은 2026년 12월 11일 기준, Cloudflare 공식 문서(Workers 제한 사항·Cron Triggers·Workers KV·Workers Logs)를 기준으로 정리했습니다. 무료 한도는 바뀔 수 있으니 배포 전에 Cloudflare 대시보드의 요금제 화면을 한 번 확인하세요.
+
+## 시작하기 전에: 필요한 것 3가지
+
+준비물은 딱 3가지입니다. 서버도, 결제 카드도 필요 없습니다.
+
+- **Cloudflare 계정** — 무료 플랜이면 됩니다. 가입할 때 결제 카드 등록은 필요 없습니다.
+- **텔레그램 계정** — 알림을 받을 채팅 앱입니다. 봇은 1단계에서 만듭니다.
+- **감시할 사이트 URL** — 내 블로그나 홈페이지 주소입니다. 여러 개도 됩니다.
 
 ## 어떻게 돌아가나요? (구조)
 
@@ -40,11 +48,11 @@ image: /assets/images/cron-monitor-hero.svg
 |---|---|---|
 | Cron 트리거 | 계정당 5개 | 1,000개 |
 | 실행 간격 | 최소 1분 | 최소 1분 |
-| CPU 시간 1회당 | 10ms | 30초~15분 |
+| CPU 시간 1회당 | 10ms | 5분 (기본 30초) |
 | 최대 실행 시간 | 15분 | 15분 |
-| 하루 요청 수 | 10만 회 | 별도 한도 |
+| 하루 요청 수 | 10만 회 | 제한 없음 |
 | 한 번에 부를 수 있는 외부 요청 | 50개 | 1만 개 |
-| 로그 보관 | 3일 | 7일 |
+| 로그 보관 | 7일 | 7일 |
 
 <div class="amount-cards">
 <div class="amount-card">
@@ -78,16 +86,19 @@ CPU 10ms가 빡빡해 보이지만, "계산" 시간만 잽니다. 사이트에 �
 
 ## 2단계: Worker 코드 작성 (약 50줄)
 
-`wrangler.jsonc`에 스케줄을 적습니다. `*/5 * * * *`는 5분마다 실행한다는 뜻입니다.
+`wrangler.toml`에 스케줄을 적습니다. `*/5 * * * *`는 5분마다 실행한다는 뜻입니다.
 
-```jsonc
-{
-  "name": "uptime-monitor",
-  "main": "src/index.js",
-  "compatibility_date": "2026-12-11",
-  "triggers": { "crons": ["*/5 * * * *"] },
-  "kv_namespaces": [{ "binding": "STATE", "id": "<KV 네임스페이스 ID>" }]
-}
+```toml
+name = "uptime-monitor"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "<KV 네임스페이스 ID>"
 ```
 
 `src/index.js` 전체 코드입니다. 사이트 목록만 바꾸면 바로 쓸 수 있습니다.
@@ -143,11 +154,11 @@ KV 무료 한도는 하루 읽기 10만 회, 쓰기 1천 회입니다. 5분마�
 ## 3단계: 배포하고 확인하기
 
 <ol class="step-list">
-<li><code>npx wrangler kv namespace create STATE</code>로 KV를 만들고, 나온 ID를 <code>wrangler.jsonc</code>에 넣습니다.</li>
+<li><code>npx wrangler kv namespace create STATE</code>로 KV를 만들고, 나온 ID를 <code>wrangler.toml</code>에 넣습니다.</li>
 <li><code>npx wrangler secret put TELEGRAM_BOT_TOKEN</code>, <code>TELEGRAM_CHAT_ID</code>를 저장합니다.</li>
 <li><code>npx wrangler deploy</code>로 배포합니다.</li>
 <li>대시보드 Workers &amp; Pages → 해당 Worker → Settings → Triggers에서 Cron이 등록됐는지 확인합니다.</li>
-<li>로컬 테스트는 <code>npx wrangler dev --test-scheduled</code>로 실행한 뒤, 브라우저에서 <code>http://localhost:8787/__scheduled?cron=*/5+*+*+*+*</code>로 스케줄 실행을 흉내 내 봅니다.</li>
+<li>로컬 테스트는 <code>npx wrangler dev</code>로 실행한 뒤, <code>http://localhost:8787/cdn-cgi/local/scheduled?cron=*/5+*+*+*+*</code>로 스케줄 실행을 흉내 내 봅니다.</li>
 </ol>
 
 ## 꼭 알아야 할 함정 6가지
@@ -158,7 +169,7 @@ KV 무료 한도는 하루 읽기 10만 회, 쓰기 1천 회입니다. 5분마�
 <li><strong>요일은 1=일요일입니다.</strong> 월~금만 체크하려면 2-6을 씁니다. 0이 아니라 1부터 시작한다는 점이 헷갈리기 쉽습니다.</li>
 <li><strong>트리거는 계정당 5개입니다.</strong> 사이트가 여러 개면 트리거를 늘리지 말고, 하나의 트리거에서 여러 사이트를 한 번에 체크하세요.</li>
 <li><strong>실패해도 Cloudflare가 다시 실행하지 않고, 알림도 보내 주지 않습니다.</strong> "사이트가 죽었다"는 알림은 오는데, "봇 자체가 멈췄다"는 알림은 안 온다는 뜻입니다. 일주일에 한 번은 대시보드 Cron Events를 확인하세요.</li>
-<li><strong>배포하면 트리거 목록이 통째로 바뀝니다.</strong> <code>wrangler.jsonc</code>에서 <code>crons</code>를 빼고 배포하면 트리거가 사라집니다.</li>
+<li><strong>배포하면 트리거 목록이 통째로 바뀝니다.</strong> <code>wrangler.toml</code>에서 <code>crons</code>를 빼고 배포하면 트리거가 사라집니다.</li>
 <li><strong>변경 후 반영까지 최대 15분이 걸릴 수 있습니다.</strong> 바로 안 돌아간다고 지우고 다시 만들지 마세요.</li>
 </ul>
 </div>
@@ -180,4 +191,4 @@ KV 무료 한도는 하루 읽기 10만 회, 쓰기 1천 회입니다. 5분마�
 - 숫자만 기억하세요: **트리거 5개, CPU 10ms, 1분 간격, UTC**.
 - 이 글의 코드는 그대로 복사해서 쓰면 됩니다. 감시할 사이트만 `SITES`에 추가하세요.
 
-출처: [Cloudflare Workers 제한 사항](https://developers.cloudflare.com/workers/platform/limits/) · [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) · [텔레그램 Bot API](https://core.telegram.org/bots/api)
+출처: [Cloudflare Workers 제한 사항](https://developers.cloudflare.com/workers/platform/limits/) · [Cloudflare Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) · [Cloudflare Workers KV 제한 사항](https://developers.cloudflare.com/kv/platform/limits/) · [Cloudflare Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/) · [텔레그램 Bot API](https://core.telegram.org/bots/api)
