@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="서버비 0원으로 24시간 웹 모니터링 봇 만들기">
+  <rect width="1200" height="630" fill="#1E293B"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#2563EB"/>
+  <text x="80" y="110" font-family="sans-serif" font-size="32" font-weight="700" fill="#93C5FD">Cloudflare Workers 무료 Cron + 텔레그램</text>
+  <text x="80" y="200" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">서버비 0원으로</text>
+  <text x="80" y="285" font-family="sans-serif" font-size="72" font-weight="800" fill="#ffffff">24시간 웹 모니터링 봇</text>
+  <text x="80" y="350" font-family="sans-serif" font-size="30" fill="#CBD5E1">5분마다 체크하고, 다운되면 텔레그램으로 알림</text>
+  <g font-family="sans-serif" font-size="28" font-weight="700">
+    <rect x="80" y="400" width="220" height="68" rx="34" fill="#ffffff"/>
+    <text x="190" y="445" text-anchor="middle" fill="#1E293B">월 비용 0원</text>
+    <rect x="320" y="400" width="240" height="68" rx="34" fill="#ffffff"/>
+    <text x="440" y="445" text-anchor="middle" fill="#1E293B">1분 간격 가능</text>
+    <rect x="580" y="400" width="280" height="68" rx="34" fill="#2563EB"/>
+    <text x="720" y="445" text-anchor="middle" fill="#ffffff">코드 약 50줄</text>
+  </g>
+  <text x="80" y="560" font-family="sans-serif" font-size="26" fill="#94A3B8">트리거 5개 · CPU 10ms · UTC 기준 · 상태가 바뀔 때만 알림</text>
+</svg>
