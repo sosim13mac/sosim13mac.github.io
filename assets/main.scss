@@ -92,11 +92,18 @@ body {
   color: #0f172a;
 }
 
+.logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .logo-mark {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: #2563eb;
+  background: #be123c;
   color: #fff;
   font-size: 15px;
   font-weight: 800;

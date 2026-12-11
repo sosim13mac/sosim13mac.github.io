@@ -1,5 +1,5 @@
-title: 실용 정보 블로그
-description: 세금, 지원금, 금융, 부동산 등 생활에 바로 쓰는 실용 정보를 정리합니다.
+title: 크랜베리 스토리
+description: 세금·지원금·금융·IT, 생활에 바로 쓰는 정보를 쉽게 정리합니다.
 url: "https://blog.bnbd.co.kr"
 baseurl: ""
 theme: minima
@@ -12,3 +12,6 @@ lang: ko
 timezone: Asia/Seoul
 minima:
   date_format: "%Y년 %-m월 %-d일"
+
+# 인스타 프로필 사진을 assets/images/logo.png 로 넣고 아래 주석을 풀면 헤더 로고·공유 이미지에 쓰입니다
+# logo: /assets/images/logo.png
