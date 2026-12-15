@@ -2,6 +2,7 @@
 layout: post
 title: "만료 기프티콘, 최대 100% 환불"
 date: 2026-12-15 10:00:00 +0900
+image: /assets/images/gifticon/gifticon-thumb.svg
 categories: [금융]
 ---
 
