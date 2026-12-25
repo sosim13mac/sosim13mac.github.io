@@ -39,3 +39,8 @@ categories: [IT]
 3. 홈 화면에 추가해 두면 더 편하게 열 수 있습니다.
 
 직접 만든 앱이라 부족한 점이 있을 수 있습니다. 써 보시고 의견 주시면 개선에 반영하겠습니다.
+
+## 영상 보기
+
+- [인스타그램 릴스에서 보기](https://www.instagram.com/reel/DhXdPpvOGfB/)
+- [유튜브 쇼츠에서 보기](https://youtube.com/shorts/2Q9iriCP1PU)
